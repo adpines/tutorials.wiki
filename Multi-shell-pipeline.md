@@ -2,7 +2,7 @@ Author: Adam Pines
 
 Date: 2/18/19
 
-Replicator: Matthew "Chili Czar" Cieslak
+Replicator: Matthew Cieslak
 
 Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP
 
