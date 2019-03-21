@@ -31,11 +31,11 @@ Syntax: FA/Tractography is in "for loop" form, and will run through every subjec
 
 Output: Camino FA map, scalar weighted connectivity matrices.
 
-Output: 
-
-
-
 
 **3. Developmental Effects (Mean White matter, voxelwise, edgewise)**
+Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to transform all subject scalar maps to the PNC template using ANTs.
+Syntax:
+
+
 **4. Mean relative RMS effects (Mean white matter)**
 
