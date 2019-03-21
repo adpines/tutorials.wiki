@@ -18,8 +18,10 @@ Syntax: Preprocessing though the wrapper will submit Multishell_PreProc jobs for
 Output: topup, motion, and eddy corrected data with t1 mask. Also includes coregistrations (transforms via .mat files and needed coregistered images) for each subject. NODDI scalars (and their coregs) are also included in preproc - should output to an AMICO/NODDI folder within subject directory.
 
 **2. MAPL Fitting**
-This also works as a wrapper
+This also works as a wrapper.
+
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/wrap_MultiShell_mapl.sh`
+
 Output: RTAP,RTPP, and RTOP for subjects. Also can output bases function fits.
 
 **3. Tractography**
