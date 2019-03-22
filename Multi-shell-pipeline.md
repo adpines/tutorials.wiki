@@ -4,7 +4,7 @@ Date: 2/18/19
 
 Replicator: Matthew Cieslak
 
-Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP
+Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP in **5** subjects
 
 Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000). The combined size of DWIs from all subjects is substantial (hundreds of GBs).
 
