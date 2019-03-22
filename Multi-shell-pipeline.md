@@ -41,17 +41,25 @@ Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_MultiSh
 
 Output: RTOP and FA in Standard PNC space in each subjects `/norm/` folder. ICVF Should already be there from the preproc steps.
 
-**b)** Get mean values of all scalars from the same white matter mask in standard/PNC space
+**b) mean values of all scalars from white matter mask in standard/PNC space **
+
 _Literally just 3dROIstats commands in a for loop. Set to print out .txt file to users' home directory._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wm_mask_stats.sh`
 
 Output: .txt files with mean scalar values of subjects' white matter
 
-**c)** Voxelwise analyses
-_This step utilizes Angels' voxelwise wrapper_
+**c) Voxelwise analyses **
 
-Syntax: `/data/joy/BBL/applications/R-3.5.1/bin/Rscript /data/jux/BBL/applications-from-joy/groupAnalysis/gam_voxelwise.R -c /data/jux/BBL/projects/multishell_diffusion/GroupLevelAnalyses/rdsFiles/fa_fdt_voxelwise.rds -o /data/jux/BBL/projects/multishell_diffusion/GroupLevelAnalyses/voxelwise_fa_fdt -p "path.val" -m /home/apines/templates/pnc_wm_prior_bin2mm.nii.gz -i include -u 'bblid' -f '~s(age,k=4)+sex+meanRELrms.x' -n 1 -s 0 -r true -a "fdr"`
+_This step utilizes Angels' voxelwise wrapper. Example listed is for FA._
+
+Syntax: `/data/joy/BBL/applications/R-3.5.1/bin/Rscript /data/jux/BBL/applications-from-joy/groupAnalysis/gam_voxelwise.R -c /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/Voxelwise/rdsFiles/fa_voxelwise.rds -o /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/Voxelwise/voxelwise_fa -p "path.val" -m /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/templates/pnc_wm_prior_bin2mm.nii.gz -i include -u 'bblid' -f '~s(age,k=4)+sex+meanRELrms.x' -n 1 -s 0 -r true -a "fdr"`
+
+To run on ICVF and RTOP, replace fa_voxelwise.rds with icvf_voxelwise.rds and rtop_voxelwise.rds. Additionally, replace the output directory (`Voxelwise/voxelwise_fa` -> `Voxelwise/voxelwise_icvf`), etc.
+
+Output: Voxelwise maps of GAM evaluations of input terms. Map used for paper was gamPadjusted_fdr_sage.nii.gz. 
+
+**d)edgewise analyses**
 
 ## **4. Mean relative RMS effects (Mean white matter)**
 
