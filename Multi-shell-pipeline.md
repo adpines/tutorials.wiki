@@ -34,14 +34,16 @@ Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_determT
 Output: Camino FA map, scalar weighted connectivity matrices.
 
 
-## **4. Developmental Effects (Mean White matter, voxelwise, edgewise)**
-_Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to **a)** transform all subject scalar maps to the PNC template using ANTs._
+## **4. Standard Space Developmental Effects (Mean White matter, voxelwise)**
+_Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to_:
+
+**4a) transform all subject scalar maps to the PNC template using ANTs.**
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_MultiShell_std_space.sh`
 
 Output: RTOP and FA in Standard PNC space in each subjects `/norm/` folder. ICVF Should already be there from the preproc steps.
 
-**b) mean values of all scalars from white matter mask in standard/PNC space **
+**4b) mean values of all scalars from white matter mask in standard/PNC space**
 
 _Literally just 3dROIstats commands in a for loop. Set to print out .txt file to users' home directory._
 
@@ -49,7 +51,7 @@ Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wm_mask_stat
 
 Output: .txt files with mean scalar values of subjects' white matter
 
-**c) Voxelwise analyses **
+**4c) Voxelwise analyses**
 
 _This step utilizes Angels' voxelwise wrapper. Example listed is for FA._
 
@@ -59,7 +61,9 @@ To run on ICVF and RTOP, replace fa_voxelwise.rds with icvf_voxelwise.rds and rt
 
 Output: Voxelwise maps of GAM evaluations of input terms. Map used for paper was gamPadjusted_fdr_sage.nii.gz. 
 
-**d)edgewise analyses**
+## **5. Edgewise analyses**
+_Here we use scalar weighted tractography edges to run analyses. This involves taking the squareform of each matrix (vectorizing), stacking them into one 2-D matrix, making a generalized additive model on each possible edge, and FDR-correcting them_
 
-## **4. Mean relative RMS effects (Mean white matter)**
+**5a) Squareforming and stacking**
+**5b) GAM/p-val correction**
 
