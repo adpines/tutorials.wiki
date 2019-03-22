@@ -4,9 +4,9 @@ Date: 2/18/19
 
 Replicator: Matthew Cieslak
 
-Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP in **five** subjects
+Goal: To replicate comparative developmental and head-motion analyses of FA, ICVF, and RTOP in **five** subjects
 
-Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000). The combined size of DWIs from all subjects is substantial (hundreds of GBs).
+Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000). Pre-calculated transformation matrices are also utilized, as well as study templates.
 
 Path to example input data: /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/raw/
 
@@ -35,6 +35,7 @@ Output: Camino FA map, scalar weighted connectivity matrices.
 
 
 ## **4. Standard Space Developmental Effects (Mean White matter, voxelwise)**
+
 _Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to_:
 
 **4a) transform all subject scalar maps to the PNC template using ANTs.**
@@ -62,15 +63,19 @@ To run on ICVF and RTOP, replace fa_voxelwise.rds with icvf_voxelwise.rds and rt
 Output: Voxelwise maps of GAM evaluations of input terms. Map used for paper was gamPadjusted_fdr_sage.nii.gz. 
 
 ## **5. Edgewise analyses**
+
 _Here we use scalar weighted tractography edges to run analyses. This involves taking the squareform of each matrix (vectorizing), stacking them into one 2-D matrix, making a generalized additive model on each possible edge, and FDR-correcting them_
 
 **5a) Squareforming and stacking**
 _Squareform_new (matlab lingo) is a matlab script. It saves vectorized connectivity values to subject directories_
+
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/squareform_new.m`
 
 _Then to combine (prints out in home directory)_
+
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/SQcombine.sh`
 
 **5b) GAM/p-val correction**
+
 _R scripting for this one, takes a while given the number of possible edges in 200 ROIs_
 
