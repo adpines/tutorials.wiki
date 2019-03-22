@@ -1,53 +1,57 @@
-# Author: Adam Pines
+Author: Adam Pines
 
-# Date: 2/18/19
+Date: 2/18/19
 
-# Replicator: Matthew Cieslak
+Replicator: Matthew Cieslak
 
-# Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP
+Goal: To replicate comparative developmental and head-motion relations of FA, ICVF, and RTOP
 
-# Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000). The combined size of DWIs from all subjects is substantial (hundreds of GBs).
+Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000). The combined size of DWIs from all subjects is substantial (hundreds of GBs).
 
-# Path to example input data: /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/raw/
+Path to example input data: /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/raw/
 
-# Code: /data/joy/BBL/tutorials/code/multishell_diffusion
+Code: /data/joy/BBL/tutorials/code/multishell_diffusion
 
 ## **1. Preprocessing (Raw --> Distortion corrected image)**
-Preprocessing though the wrapper will submit Multishell_PreProc jobs for each subject. 
+_Preprocessing though the wrapper will submit Multishell_PreProc jobs for each subject. _
+
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PreProc/wrap_MultiShell_PreProc.sh`
 
 Output: topup, motion, and eddy corrected data with t1 mask. Also includes coregistrations (transforms via .mat files and needed coregistered images) for each subject. NODDI scalars (and their coregs) are also included in preproc - should output to an AMICO/NODDI folder within subject directory.
 
 ## **2. MAPL Fitting**
-This also works as a wrapper.
+_This also works as a wrapper. Fits MAPL to preproced data._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/wrap_MultiShell_mapl.sh`
 
 Output: RTAP,RTPP, and RTOP for subjects. Also can output bases function fits.
 
 ## **3. Tractography**
+_FA/Tractography in wrapper form. Like others, it will run through every subject in your "general" file path._
 
-FA/Tractography in wrapper form. Like others, it will run through every subject in your "general" file path.
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_determTract.sh`
 
 Output: Camino FA map, scalar weighted connectivity matrices.
 
 
 ## **4. Developmental Effects (Mean White matter, voxelwise, edgewise)**
-Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to **a)** transform all subject scalar maps to the PNC template using ANTs.
+_Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to **a)** transform all subject scalar maps to the PNC template using ANTs._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_MultiShell_std_space.sh`
 
 Output: RTOP and FA in Standard PNC space in each subjects `/norm/` folder. ICVF Should already be there from the preproc steps.
 
 **b)** Get mean values of all scalars from the same white matter mask in standard/PNC space
-Literally just one 3dROIstats command in a for loop. Set to print out .txt file to users' home directory.
+_Literally just 3dROIstats commands in a for loop. Set to print out .txt file to users' home directory._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wm_mask_stats.sh`
 
 Output: .txt files with mean scalar values of subjects' white matter
 
-**c)**
+**c)** Voxelwise analyses
+_This step utilizes Angels' voxelwise wrapper_
+
+Syntax: `/data/joy/BBL/applications/R-3.5.1/bin/Rscript /data/jux/BBL/applications-from-joy/groupAnalysis/gam_voxelwise.R -c /data/jux/BBL/projects/multishell_diffusion/GroupLevelAnalyses/rdsFiles/fa_fdt_voxelwise.rds -o /data/jux/BBL/projects/multishell_diffusion/GroupLevelAnalyses/voxelwise_fa_fdt -p "path.val" -m /home/apines/templates/pnc_wm_prior_bin2mm.nii.gz -i include -u 'bblid' -f '~s(age,k=4)+sex+meanRELrms.x' -n 1 -s 0 -r true -a "fdr"`
 
 ## **4. Mean relative RMS effects (Mean white matter)**
 
