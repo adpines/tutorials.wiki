@@ -69,7 +69,7 @@ _Here we use scalar weighted tractography edges to run analyses. This involves t
 **5a) Squareforming and stacking**
 _Squareform_new (matlab lingo) is a matlab script. It vectorizes and saves connectivity values to subject directories_
 
-Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/squareform_new.m`
+Syntax: `matlab -nodisplay -r 'run /data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/squareform_new.m' -r 'exit'`
 
 _Then to combine (prints out in home directory)_
 
