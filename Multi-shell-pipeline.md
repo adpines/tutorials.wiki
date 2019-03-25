@@ -67,7 +67,7 @@ Output: Voxelwise maps of GAM evaluations of input terms. Map used for paper was
 _Here we use scalar weighted tractography edges to run analyses. This involves taking the squareform of each matrix (vectorizing), stacking them into one 2-D matrix, making a generalized additive model on each possible edge, and FDR-correcting them_
 
 **5a) Squareforming and stacking**
-_Squareform_new (matlab lingo) is a matlab script. It saves vectorized connectivity values to subject directories_
+_Squareform_new (matlab lingo) is a matlab script. It vectorizes and saves connectivity values to subject directories_
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/squareform_new.m`
 
