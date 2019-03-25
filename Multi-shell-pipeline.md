@@ -79,4 +79,4 @@ Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/SQcombine.sh
 
 _R scripting for this one, takes a while given the number of possible edges in 200 ROIs_
 
-Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/edge_gams.R`
+Syntax: `Rscript /data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/edge_gams.R`
