@@ -24,7 +24,7 @@ _This also works as a wrapper. Fits MAPL to preproced data._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/wrap_MultiShell_mapl.sh`
 
-Output: RTAP,RTPP, and RTOP for subjects. Also can output bases function fits.
+Output: RTAP,RTPP, and RTOP for subjects. Also can output basis function fits.
 
 ## **3. Tractography**
 _FA/Tractography in wrapper form. Like others, it will run through every subject in your "general" file path._
