@@ -13,7 +13,7 @@ Path to example input data: /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/raw/
 Code: /data/joy/BBL/tutorials/code/multishell_diffusion
 
 ## **1. Preprocessing (Raw --> Distortion corrected image)**
-_Preprocessing though the wrapper will submit Multishell_PreProc jobs for each subject. _
+_Preprocessing though the wrapper will submit Multishell_PreProc jobs for each subject._
 
 Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PreProc/wrap_MultiShell_PreProc.sh`
 
