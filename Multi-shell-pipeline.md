@@ -22,7 +22,7 @@ Output: topup, motion, and eddy corrected data with t1 mask. Also includes coreg
 ## **2. MAPL Fitting**
 _This also works as a wrapper. Fits MAPL to preproced data._
 
-Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/wrap_MultiShell_mapl.sh`
+Syntax: `/data/joy/BBL/tutorials/code/multishell_diffusion/PostProc/wrap_MultiShell_mapl.sh`
 
 Output: RTAP,RTPP, and RTOP for subjects. Also can output basis function fits.
 
